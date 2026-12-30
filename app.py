@@ -98,6 +98,12 @@ def get_login_credentials():
     username = username or os.environ.get("LOGIN_USERNAME", "")
     password = password or os.environ.get("LOGIN_PASSWORD", "")
 
+    # Local/demo fallback so the dashboard can be opened before secrets
+    # are configured. Override these with Streamlit secrets or environment
+    # variables before deploying the app publicly.
+    username = username or "admin"
+    password = password or "Admin@12345"
+
     return str(username), str(password)
 
 
